@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samuel Antonio - Inspiración, Progreso e IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-love: #ff4d6d;
+            --secondary-gold: #d4af37;
+            --bg-soft: #fff5f6;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-soft);
+            scroll-behavior: smooth;
+        }
+
+        .font-serif { font-family: 'Lora', serif; }
+        .font-cursive { font-family: 'Dancing Script', cursive; }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+        }
+
+        .card-glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--primary-love);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-love);
+            border-bottom: 2px solid var(--primary-love);
+        }
+
+        .loading-spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid white;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 card-glass py-4 px-6 md:px-12 flex justify-between items-center">
+        <h1 class="text-2xl font-cursive text-pink-600">Samuel Antonio</h1>
+        <div class="hidden md:flex space-x-8 font-medium">
+            <a href="#inicio" class="nav-link transition">Inicio</a>
+            <a href="#amor" class="nav-link transition">Poesía ✨</a>
+            <a href="#progreso" class="nav-link transition">Economía ✨</a>
+            <a href="#contacto" class="nav-link transition">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="min-h-screen flex items-center justify-center pt-20 px-4 hero-gradient text-white">
+        <div class="text-center max-w-3xl">
+            <h2 class="text-5xl md:text-7xl font-cursive mb-6">Bienvenidos a mi Mundo</h2>
+            <p class="text-xl md:text-2xl font-light opacity-90 italic">"Donde el corazón encuentra versos y la mente encuentra riqueza."</p>
+            <div class="mt-10 flex flex-wrap justify-center gap-4">
+                <a href="#amor" class="bg-white text-pink-600 px-8 py-3 rounded-full font-semibold hover:bg-pink-50 transition">Sentir</a>
+                <a href="#progreso" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-pink-600 transition">Progresar</a>
+                <button onclick="generateInspiration()" class="bg-yellow-400 text-gray-900 px-8 py-3 rounded-full font-semibold hover:bg-yellow-300 transition flex items-center">
+                    ✨ Mensaje del Oráculo
+                </button>
+            </div>
+            <div id="inspiration-result" class="mt-8 text-lg font-serif italic max-w-xl mx-auto"></div>
+        </div>
+    </section>
+
+    <!-- Sección de Amor y Poesía -->
+    <section id="amor" class="py-20 px-6 md:px-12 bg-white">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-4xl font-serif font-bold section-title">Rincón de Sentimientos</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+                <div class="p-8 card-glass rounded-2xl border-t-4 border-pink-400">
+                    <h3 class="text-2xl font-serif italic mb-4">Poesía Clásica</h3>
+                    <p class="text-gray-600 leading-relaxed italic">
+                        "En el silencio de tu mirada,<br>
+                        encontré el norte de mi camino."
+                    </p>
+                </div>
+
+                <div class="p-8 card-glass rounded-2xl border-t-4 border-purple-400 bg-purple-50">
+                    <h3 class="text-2xl font-serif italic mb-4 text-purple-700">Poeta Artificial ✨</h3>
+                    <p id="poem-content" class="text-gray-600 leading-relaxed italic mb-6">¿Quieres un poema único escrito por IA?</p>
+                    <button onclick="generatePoem()" id="poem-btn" class="bg-purple-600 text-white px-6 py-2 rounded-full hover:bg-purple-700 transition">
+                        Generar Poema Mágico ✨
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Economía e IA -->
+    <section id="progreso" class="py-20 px-6 md:px-12 bg-gray-50">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif font-bold section-title">Mentor de Economía ✨</h2>
+                <p class="text-gray-500 mt-4 italic">Pregúntale a la IA sobre inversiones, ahorro o superación personal.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl shadow-xl border border-gray-200">
+                <div id="chat-container" class="h-64 overflow-y-auto mb-4 p-4 bg-gray-50 rounded-xl flex flex-col space-y-3">
+                    <div class="bg-blue-100 text-blue-800 p-3 rounded-lg self-start max-w-[80%] text-sm">
+                        ¡Hola Samuel! Soy tu mentor de progreso. ¿En qué área de tu economía o crecimiento personal te gustaría trabajar hoy?
+                    </div>
+                </div>
+                
+                <div class="flex gap-2">
+                    <input type="text" id="chat-input" placeholder="Ej: ¿Cómo empezar a invertir con poco dinero?" 
+                        class="flex-1 border border-gray-300 rounded-full px-5 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button onclick="askMentor()" id="mentor-btn" class="bg-blue-600 text-white p-4 rounded-full hover:bg-blue-700 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="bg-gray-900 text-white py-12 px-6 text-center">
+        <h2 class="text-3xl font-cursive text-pink-400 mb-4">Samuel Antonio</h2>
+        <p class="mb-6 opacity-70">"Buscando el equilibrio entre el corazón y la razón."</p>
+        <p class="text-sm opacity-50">&copy; 2024 Creado con Inteligencia Artificial</p>
+    </footer>
+
+    <script>
+        const apiKey = ""; // API key proporcionada por el entorno
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'samuel-antonio-web';
+
+        async function callGemini(prompt, systemInstruction = "") {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: systemInstruction ? { parts: [{ text: systemInstruction }] } : undefined
+            };
+
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || "Lo siento, no pude generar una respuesta.";
+                } catch (error) {
+                    const wait = Math.pow(2, i) * 1000;
+                    await new Promise(res => setTimeout(res, wait));
+                }
+            }
+            return "Error tras varios intentos. Revisa tu conexión.";
+        }
+
+        // --- Funciones de la Interfaz ---
+
+        async function generatePoem() {
+            const btn = document.getElementById('poem-btn');
+            const content = document.getElementById('poem-content');
+            
+            btn.disabled = true;
+            btn.innerHTML = `<span class="loading-spinner"></span> Escribiendo...`;
+            
+            const prompt = "Escribe un poema de amor corto (máximo 8 líneas) muy romántico y elegante para Samuel Antonio.";
+            const poem = await callGemini(prompt);
+            
+            content.innerHTML = poem.replace(/\n/g, '<br>');
+            btn.disabled = false;
+            btn.innerText = "Generar otro Poema ✨";
+        }
+
+        async function generateInspiration() {
+            const container = document.getElementById('inspiration-result');
+            container.innerHTML = `<span class="loading-spinner"></span> Consultando a las estrellas...`;
+            
+            const prompt = "Dame una frase inspiradora de éxito y superación personal muy potente en una sola línea.";
+            const text = await callGemini(prompt);
+            
+            container.innerText = `"${text}"`;
+        }
+
+        async function askMentor() {
+            const input = document.getElementById('chat-input');
+            const container = document.getElementById('chat-container');
+            const btn = document.getElementById('mentor-btn');
+            const userText = input.value.trim();
+
+            if (!userText) return;
+
+            // Mostrar mensaje de usuario
+            const userDiv = document.createElement('div');
+            userDiv.className = "bg-gray-200 text-gray-800 p-3 rounded-lg self-end max-w-[80%] text-sm";
+            userDiv.innerText = userText;
+            container.appendChild(userDiv);
+            input.value = "";
+            container.scrollTop = container.scrollHeight;
+
+            btn.disabled = true;
+            
+            const system = "Eres un mentor financiero y de éxito personal experto. Responde a Samuel Antonio de forma motivadora, clara y profesional sobre temas de economía, inversión y progreso.";
+            const response = await callGemini(userText, system);
+
+            const aiDiv = document.createElement('div');
+            aiDiv.className = "bg-blue-100 text-blue-800 p-3 rounded-lg self-start max-w-[80%] text-sm";
+            aiDiv.innerText = response;
+            container.appendChild(aiDiv);
+            container.scrollTop = container.scrollHeight;
+            btn.disabled = false;
+        }
+
+        // Manejar el Enter en el chat
+        document.getElementById('chat-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') askMentor();
+        });
+
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
